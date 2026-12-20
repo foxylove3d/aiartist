@@ -7,8 +7,9 @@ function slide(d){
  counter.textContent='0'+(h+1)+' / 03'
 }
 const imagePath=id=>'assets/'+id+(id>=201?'.jpg':'.webp')
-const creamIds=['v5','v6','v7']
-const groups={'AI':[],'Игры':[],'3D Модели':[101,104,105,107,108,109,110,111,114,116,118,120,121,122,124],'3D Cartoon':[4,5,3,6,7,8,9,10,11,12,13],'Видео':['v0','v1','v2',...creamIds,'v3','v4','v8'],'Традиционная живопись':[201, 202, 203, 204, 205, 206, 207, 208]}
+const creamId='middle-row'
+const videoPath=id=>id===creamId?'middle-row.mp4':`assets/${id}.mp4`
+const groups={'AI':[],'Игры':[],'3D Модели':[101,104,105,107,108,109,110,111,114,116,118,120,121,122,124],'3D Cartoon':[4,5,3,6,7,8,9,10,11,12,13],'Видео':['v0','v1','v2',creamId,'v3','v4','v8'],'Традиционная живопись':[201, 202, 203, 204, 205, 206, 207, 208]}
 const group=id=>Object.keys(groups).find(k=>groups[k].includes(id))
 const title=id=>group(id)+' / '+String(groups[group(id)].indexOf(id)+1).padStart(2,'0')
 const video=id=>typeof id==='string'
@@ -36,8 +37,15 @@ for(const label of order){
   let target=item
   if(video(id)){
    item.className='clip'
-   const relay=creamIds.includes(id)
-   item.innerHTML=`<video muted ${relay?'preload="auto"':'autoplay loop'} playsinline poster="assets/${id}.jpg" src="assets/${id}.mp4"></video><button></button>`
+   const wide=id===creamId
+   if(wide){
+    item.style.gridColumn='1 / -1'
+    item.style.aspectRatio='16 / 9'
+    item.style.width='100%'
+    item.style.minWidth='0'
+   }
+   const preview=wide?'preload="auto"':`autoplay poster="assets/${id}.jpg"`
+   item.innerHTML=`<video muted loop playsinline ${preview} src="${videoPath(id)}"></video><button></button>`
    const [v,b]=item.children
    target=v
    const update=()=>{
@@ -50,7 +58,7 @@ for(const label of order){
    b.onclick=()=>{
     v.muted=!v.muted
     update()
-    if(relay)syncCream()
+    if(wide)syncCream()
     else v.play().catch(()=>{})
    }
   }else item.innerHTML=`<div><img loading="lazy" src="${imagePath(id)}" alt="${title(id)}"></div><figcaption>${title(id)}<span>↗</span></figcaption>`
@@ -62,63 +70,34 @@ for(const label of order){
  }
 }
 const clips=[...grid.querySelectorAll('video')]
-const cream=creamIds.map(id=>clips[groups.Видео.indexOf(id)])
-const beatMs=6000
-let creamVisible=false, startedAt=null, elapsed=0, creamFrame=0
-function tickCream(){
- const time=performance.now()-startedAt
- const slot=Math.floor(time/beatMs)
- const active=slot%cream.length
- cream.forEach((v,i)=>{
-  if(i!==active){
-   if(!v.paused)v.pause()
-   // Prepare the next clip while the previous one holds its last frame.
-   if(i===(active+1)%cream.length && v.currentTime>0 && !v.seeking)v.currentTime=0
-   return
-  }
-  if(!Number.isFinite(v.duration) || !v.duration)return
-  const rate=v.duration*1000/beatMs
-  const target=(time%beatMs)/1000*rate
-  if(v.playbackRate!==rate)v.playbackRate=rate
-  if(!v.seeking && Math.abs(v.currentTime-target)>.1)v.currentTime=target
-  if(v.paused && (!v.ended || target<.2)){
-   v.play().catch(error=>{
-    if(error.name==='NotAllowedError' && !v.muted)v.nextElementSibling.click()
-   })
-  }
- })
- creamFrame=requestAnimationFrame(tickCream)
-}
+const cream=clips.find(v=>v.getAttribute('src')===videoPath(creamId))
+let creamVisible=false
 function syncCream(){
  if(!creamVisible || viewer.open || document.hidden){
-  if(startedAt!==null){
-   elapsed=performance.now()-startedAt
-   startedAt=null
-   cancelAnimationFrame(creamFrame)
-   cream.forEach(v=>v.pause())
-  }
- }else if(startedAt===null){
-  startedAt=performance.now()-elapsed
-  tickCream()
+  cream.pause()
+  return
  }
+ cream.play().catch(error=>{
+  if(error.name==='NotAllowedError' && !cream.muted)cream.nextElementSibling.click()
+ })
 }
 new IntersectionObserver(([entry])=>{
  creamVisible=entry.isIntersecting
  syncCream()
-}).observe(cream[1])
+}).observe(cream)
 document.addEventListener('visibilitychange',syncCream)
 function show(i){
  current=(i+list.length)%list.length
  const id=list[current]
  clips.forEach(v=>v.pause())
- media.innerHTML=video(id)?`<video controls autoplay ${clips[groups.Видео.indexOf(id)].muted?"muted":""} playsinline src="assets/${id}.mp4"></video>`:`<img src="${imagePath(id)}" alt="${title(id)}">`
+ media.innerHTML=video(id)?`<video controls autoplay ${clips[groups.Видео.indexOf(id)].muted?"muted":""} playsinline src="${videoPath(id)}"></video>`:`<img src="${imagePath(id)}" alt="${title(id)}">`
  caption.textContent=title(id)
  if(!viewer.open)viewer.showModal()
  syncCream()
 }
 viewer.onclose=()=>{
  media.replaceChildren()
- clips.filter(v=>!cream.includes(v)).forEach(v=>v.play().catch(()=>{}))
+ clips.filter(v=>v!==cream).forEach(v=>v.play().catch(()=>{}))
  syncCream()
 }
 viewer.onkeydown=e=>{if(e.target.tagName!=='VIDEO'&&['ArrowLeft','ArrowRight'].includes(e.key))show(current+(e.key==='ArrowLeft'?-1:1))}
