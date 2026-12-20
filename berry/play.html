@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Berry Boom</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#40152f;display:grid;place-items:center;height:100dvh;font-family:'Arial Rounded MT Bold',Arial,sans-serif;font-weight:900;color:#681333}main{position:relative;width:min(100vw,61dvh);height:100dvh;max-height:200vw;overflow:hidden;container-type:inline-size;background:#ffaab2;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:4cqw}
+main:before{content:'';position:absolute;inset:-3%;background:url(concept.png) center/100% 100%;filter:blur(7px);z-index:-2}
+main:after{content:'';position:absolute;inset:0;background:linear-gradient(#ffb0ad 0%,#ffd1b6 19%,transparent 42%,transparent 73%,#f57c93 90%,#ffb8aa);z-index:-1}
+button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;padding:0;touch-action:manipulation}button:active{scale:.93}i{display:block;width:100%;aspect-ratio:1;background:url(tiles.png) 0 0/300% 300%;clip-path:inset(2%);pointer-events:none}.ui{background-image:url(ui.png)}
+header,.stats,footer{display:flex;align-items:center;justify-content:space-between;width:94%;font-size:4cqw}header{height:20cqw;z-index:1}#pause{width:18%}.logo{width:45%;margin-left:4%;background-position:0 0}.wallet,.panel{background:linear-gradient(#fff6dc,#ffd6b1);border:1cqw solid #fff4d8;box-shadow:0 .7cqw #bf6265,0 1.3cqw 2cqw #6f143755;border-radius:6cqw}.wallet{display:flex;align-items:center;width:22%;height:8cqw;font-size:3.5cqw}.wallet i{width:55%;margin-left:-15%;background-position:100% 50%}
+.stats{width:86%;height:22cqw;margin-top:6cqw;position:relative;padding:0 1%}.bunny{width:26%;background-position:50% 0;margin-top:-9%}.turns{text-align:center;background:#ffb0c1;border-radius:50%;width:26%;padding:2% 0;font-size:3cqw}.turns b{display:block;font-size:7cqw}#level{position:absolute;left:25%;width:50%;top:-6cqw;text-align:center;background:linear-gradient(#f93264,#ac003b);color:#fff3d4;border-radius:2cqw;padding:1cqw;box-shadow:0 .5cqw #790b30;font-size:3.4cqw}.goals{width:48%;text-align:center;font-size:3.2cqw;margin-top:4%}.goals div{display:flex;align-items:center;justify-content:center;font-size:4cqw}.goals i{width:25%}
+.track{width:74%;height:3cqw;background:#b47868;border-radius:5cqw;margin:1.6cqw 0 2cqw;position:relative;box-shadow:0 0 0 1cqw #ffebca}.track b{display:block;background:linear-gradient(#ffef5c,orange);height:100%;border-radius:5cqw;transition:width .3s}.track i{position:absolute;width:10%;top:-75%;background-position:100% 0}
+#board{width:88%;aspect-ratio:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);background:#571c42;border:1cqw solid #ad1750;border-radius:4cqw;box-shadow:0 0 0 1.6cqw #ffebce,0 2.5cqw 0 #c77666,0 4cqw 4cqw #420c2855;touch-action:none;user-select:none;overflow:hidden}
+#board button{border-radius:1.4cqw;display:grid;place-items:center;box-shadow:inset 0 0 1cqw #230b2544}#board button:nth-child(odd){background:#712456}#board i{width:100%;scale:1.15}#board .chosen{outline:.8cqw solid #ffea7d;outline-offset:-1cqw;filter:brightness(1.35)}
+footer{width:70%;margin-top:4cqw}footer button{width:29%;position:relative}footer .ui{background-position:0 100%;scale:1.22}footer .tool{position:absolute;inset:10%;width:80%}footer b{position:absolute;bottom:0;right:0;background:#bd0046;color:white;border:.5cqw solid white;border-radius:50%;width:6cqw;line-height:5cqw}footer .chosen{filter:drop-shadow(0 0 2cqw yellow);scale:1.12}button:disabled{opacity:.55}
+#note{font-size:3.2cqw;height:5cqw;margin-top:1cqw;text-align:center}dialog{border:none;color:inherit;text-align:center;font-size:5cqw;width:75%;padding:5cqw}dialog::backdrop{background:#300520aa}dialog button{display:block;margin:3cqw auto 0;background:#c00049;color:white;border-radius:9cqw;padding:2cqw 5cqw;font-size:4cqw}dialog p{font-size:3.6cqw;font-weight:bold}
+
+#mode{display:none}
+body.embedded{display:flex;flex-direction:column;justify-content:space-between;background:#faf9f5}
+.embedded main{width:100%;height:calc(100dvh - 12vw);border-radius:18px}
+.embedded #mode{display:block;width:100%;height:10vw;background:#171516;color:white;border-radius:50px;font-size:4vw}
+.demo #board{touch-action:pan-y}
+.demo #board,.demo footer,.demo #pause{pointer-events:none}
+.demo #pause{visibility:hidden}
+</style>
+<main><header><button id="pause" aria-label="Пауза"><i class="ui" style="background-position:100% 0"></i></button><i class="ui logo"></i><div class="wallet"><i class="ui"></i><b id="coins">0</b></div></header>
+<div class="stats panel"><div id="level"></div><div class="turns">Ходы<b id="moves"></b></div><div class="goals">Цель<div><i></i><b id="red"></b><i style="background-position:50% 0"></i><b id="blue"></b></div></div><i class="ui bunny"></i></div>
+<div class="track"><b id="fill"></b><i style="left:28%"></i><i style="left:61%"></i><i style="left:94%"></i></div>
+<div id="board"></div><footer></footer><div id="note" role="status"></div>
+<dialog class="panel" id="popup"><strong></strong><p></p><button id="go"></button><button id="restart">Заново</button></dialog></main><button id="mode">▶ Играть</button>
+<script src="game.js"></script></html>

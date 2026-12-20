@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hidden Evidence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;display:grid;place-items:center;height:100dvh}main{width:min(100vw,54.95dvh);container-type:inline-size}
+section{position:relative;aspect-ratio:1/1.70;background:#06161a url(scene.png) center/100% 100%;border-radius:4cqw;overflow:hidden;color:#ffe4ad}
+canvas,button,output{position:absolute}canvas{width:100%;height:100%;pointer-events:none}
+button{border:0;background:none;color:inherit;cursor:pointer;padding:0;touch-action:manipulation}
+button:focus-visible{outline:2px solid gold;outline-offset:-2px}
+output{background:#071919;font: bold 3.9cqw Georgia;text-align:center;line-height:4.6cqw;top:6%;border-radius:1cqw}
+#time{left:50%;width:12%}#count{left:86%;width:10%}
+#pause,#sound{top:0;width:14%;height:6%}#sound{right:0}#sound.off:after{content:'';position:absolute;inset:49% 24%;height:.5cqw;background:#ffda8b;transform:rotate(-45deg);box-shadow:0 0 2px black}
+#hint{bottom:1%;left:24%;width:52%;height:6%}#num{position:absolute;left:79.6%;top:19%;width:10%;aspect-ratio:1;background:radial-gradient(#ffe197,#bb792c);color:#28180a;border-radius:50%;font:bold 4cqw Georgia}
+#mode{position:static;background:#171516;color:white;font:bold 4cqw Arial;width:100%;height:10cqw;margin-top:2%;border-radius:99px}
+.found:after,.checked:after{content:'✓';position:absolute;right:3%;bottom:4%;border:1px solid #ffdc7f;border-radius:50%;background:#102e20;color:#fff499;font:bold 4cqw/5cqw Arial;width:5cqw;text-align:center;box-shadow:0 0 2cqw #ffd978}
+.found,.glow{border-radius:38%;box-shadow:inset 0 0 2cqw gold,0 0 2cqw #ffc755;animation:pulse .8s alternate infinite}
+.found{animation-iteration-count:2;box-shadow:inset 0 0 1.2cqw #ffd06a88}
+@keyframes pulse{to{background:#ffde7055;box-shadow:0 0 4cqw #ffd555,inset 0 0 3cqw #ffdb66}}
+.slot{position:absolute}
+#overlay{inset:0;background:#001015cf;white-space:pre-line;font:bold 6cqw/1.8 Georgia}
+</style>
+<main><section><canvas width="941" height="1671"></canvas>
+<output id="time"></output><output id="count"></output>
+<button id="pause" aria-label="Pause"></button><button id="sound" class="off" aria-label="Sound" aria-pressed="false"></button>
+<button id="hint" aria-label="Hint"><span id="num"></span></button>
+<button hidden id="overlay"></button></section><button id="mode">▶ Play</button></main>
+<script>
+const $=s=>document.querySelector(s),overlay=$('#overlay'),mode=$('#mode'),ctx=$('canvas').getContext('2d')
+let auto=true,paused=false,done=false,elapsed=0,hints=3,found=new Set(),audio,sound=false,highlight=-1,until=0,next=2,previous=0
+const objects=[['Key',110,763,218,120],['Envelope',531,945,390,166],['Watch',113,949,206,194],['Feather',626,681,226,106],['Photo',383,727,191,148]]
+function place(el,x,y,w,h){
+ Object.assign(el.style,{left:x/9.41+'%',top:y/16.71+'%',width:w/9.41+'%',height:h/16.71+'%'})
+ overlay.before(el);return el
+}
+const items=objects.map(([name,...coords],i)=>{
+ const b=place(document.createElement('button'),...coords)
+ b.setAttribute('aria-label',name)
+ b.onclick=()=>{if(!auto&&!done&&!paused)find(i)}
+ const slot=place(document.createElement('span'),24+181*i,1367,172,171)
+ return {b,slot}
+})
+function tone(freq){
+ if(!sound)return
+ const o=audio.createOscillator(),g=audio.createGain()
+ o.frequency.value=freq;g.gain.value=.09;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.45)
+ o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.46)
+}
+$('#sound').onclick=e=>{
+ audio??=new AudioContext();audio.resume();sound=!sound
+ e.currentTarget.classList.toggle('off',!sound);e.currentTarget.setAttribute('aria-pressed',sound);tone(660)
+}
+function update(){
+ const s=Math.max(0,180-Math.floor(elapsed))
+ $('#time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')
+ $('#count').textContent=found.size+' / 5';$('#num').textContent=hints
+ $('#hint').disabled=auto||!hints||done
+ items.forEach(({b,slot},i)=>{
+  b.disabled=auto||found.has(i)
+  b.className=found.has(i)?'found':highlight===i?'glow':''
+  slot.className=found.has(i)?'slot checked':'slot'
+ })
+}
+function reset(){
+ found.clear();elapsed=0;hints=3;highlight=-1;next=2;done=paused=false;overlay.hidden=true;update()
+}
+function finish(){
+ done=true;overlay.hidden=false
+ overlay.textContent=(found.size===5?'Case solved!':'Time’s up')+'\n'+found.size+' / 5   ·   ↻ Again'
+}
+function find(i){
+ if(found.has(i))return
+ found.add(i);highlight=-1;tone(400+found.size*95);update()
+ if(found.size===5&&!auto)finish()
+}
+mode.onclick=()=>{auto=!auto;mode.textContent=auto?'▶ Play':'↻ Auto play';reset()}
+$('#pause').onclick=()=>{paused=true;overlay.textContent='▶ Resume';overlay.hidden=false}
+overlay.onclick=()=>{if(done)reset();else{paused=false;overlay.hidden=true}}
+$('#hint').onclick=()=>{
+ if(!hints||auto||paused||done)return
+ const options=items.map((_,i)=>i).filter(i=>!found.has(i))
+ highlight=options[Math.floor(Math.random()*options.length)];until=elapsed+2;hints--;tone(330);update()
+}
+const glow=ctx.createRadialGradient(159,430,10,159,430,295)
+glow.addColorStop(0,'#ffca60');glow.addColorStop(1,'#ff9b2800')
+function weather(t){
+ const c=ctx;c.clearRect(0,0,941,1671)
+ c.save()
+ c.clip(new Path2D('M34 245 L343 270 V536 H35 V430 H309 Q286 293 34 287 Z M364 270 L520 290 V520 H364 Z'))
+ for(let i=0;i<94;i++){
+  const x=35+i*137%488,y=230+(t*(90+i%8*67)+i*173)%340
+  c.strokeStyle='rgba(179,223,255,'+(.15+i%4*.09)+')';c.lineWidth=1+i%2
+  c.beginPath();c.moveTo(x,y);c.lineTo(x-3,y+10+i%6*5);c.stroke()
+ }
+ c.restore()
+ c.globalCompositeOperation='screen';c.globalAlpha=.19+.07*Math.sin(t*5)+.03*Math.sin(t*29)
+ c.fillStyle=glow;c.fillRect(0,156,460,590)
+ c.globalAlpha=1
+ for(let i=0;i<45;i++){
+  c.fillStyle='rgba(255,215,140,'+(.32+.3*Math.sin(t*2+i))+')'
+  c.fillRect(53+i*73%270+Math.sin(i+t)*10,600-(t*17+i*31)%171,3,3)
+ }
+ for(let i=0;i<3;i++){
+  for(let j=0;j<20;j++){
+   const k=j/20,y=793-k*158,x=829+i*24+Math.sin(t*2-k*8+i)*k*26
+   c.beginPath();c.strokeStyle='rgba(255,243,210,'+(.22*Math.sin(k*Math.PI))+')';c.lineWidth=5+9*k
+   c.moveTo(x,y);c.lineTo(829+i*24+Math.sin(t*2-(k+.05)*8+i)*(k+.05)*26,y-8);c.stroke()
+  }
+ }
+ c.globalCompositeOperation='source-over'
+}
+function loop(ms){
+ requestAnimationFrame(loop)
+ if(ms-previous<33)return
+ const dt=Math.min(.1,(ms-previous)/1000);previous=ms
+ if(paused||done)return
+ const before=Math.floor(elapsed);elapsed+=dt
+ if(before!==Math.floor(elapsed))update()
+ weather(elapsed)
+ if(auto&&elapsed>=next){
+  if(found.size===5)reset()
+  else if(highlight<0){highlight=[4,2,0,3,1][found.size];next=elapsed+.9;update()}
+  else{find(highlight);next=elapsed+2}
+ }else if(!auto){
+  if(highlight>=0&&elapsed>=until){highlight=-1;update()}
+  if(elapsed>=180)finish()
+ }
+}
+reset();requestAnimationFrame(loop)
+</script></html>

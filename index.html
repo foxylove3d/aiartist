@@ -1,0 +1,160 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мария Василькова • AI & 3D Artist</title>
+<script>
+try{
+ const lang=new URLSearchParams(location.search).get('lang')
+ if(lang==='ru'||lang==='en')localStorage.setItem('mv-lang',lang)
+ if((lang||localStorage.getItem('mv-lang'))==='en')location.replace('en.html'+location.hash)
+}catch{}
+</script><style>
+.brand{display:flex;align-items:center;gap:clamp(8px,1.3vw,22px)}
+.languages{display:flex;border:1px solid #171516;border-radius:30px;padding:2px;font:bold 13px Arial}
+.languages a{padding:8px 10px;border-radius:25px}
+.languages a[aria-current]{background:#171516;color:white}
+@media(max-width:780px){nav div{display:none}}
+@media(max-width:440px){nav{gap:4px}.logo,.logo b{font-size:26px}.cta{padding:11px 10px;font-size:13px}.languages a{padding:8px 6px}}
+html[lang=en] #tryon h3{font-size:5.7cqw}
+@media(max-width:650px){html[lang=en] #tryon h3{font-size:9cqw}}
+</style><style>
+*{box-sizing:border-box}body{margin:0;color:#171516;background:#faf9f5;font:16px Arial,sans-serif}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none;border:1px solid;border-radius:40px;padding:11px 20px}button:hover,.on,.cta{background:#171516;color:white;border-color:#171516}header{position:relative;background:#e297cc;isolation:isolate;overflow:hidden;height:clamp(580px,78vh,950px);display:flex;flex-direction:column;justify-content:space-between;padding:0 5%}#hero{position:absolute;z-index:-1;width:56%;right:0;top:50%;transform:translateY(-50%);mask-image:linear-gradient(90deg,transparent,#000 17%);height:100%;object-fit:cover}nav,.bottom,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:92px;border-bottom:1px solid #17151644;font-weight:bold}nav div{display:flex;gap:36px}nav a:hover,footer a:hover{text-decoration:underline}.logo{font-size:35px;letter-spacing:-3px}.logo b{font-size:40px;vertical-align:middle}.cta{padding:14px 23px;border-radius:50px}h1,h2,h3{margin:0;letter-spacing:-.075em}h1{font-size:min(8.7vw,15vh);line-height:.91;margin:24px 0 32px}small,.tag{font: bold 13px monospace;letter-spacing:1px;text-transform:uppercase}.intro p{font-size:clamp(18px,1.55vw,28px);letter-spacing:-.035em}.bottom{padding-bottom:32px}.bottom a{font-weight:bold}.bottom button,dialog button{width:50px;height:50px;padding:0;font-size:26px}.bottom span{margin-right:18px;font:14px monospace}section,footer{padding:58px 5%}h2{font-size:clamp(46px,6vw,120px)}.row,#filters,footer{flex-wrap:wrap}#filters{display:flex;gap:6px}#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 16px;margin-top:35px}figure{margin:0;cursor:zoom-in}figure div{overflow:hidden;border-radius:16px;background:white}figure img{width:100%;aspect-ratio:1.12;object-fit:cover;display:block;transition:.4s}figure:hover img{transform:scale(1.05)}figcaption{display:flex;justify-content:space-between;margin-top:12px;font-weight:bold}#about{background:#191819;color:white;display:grid;grid-template-columns:35% 1fr;gap:7%}#about img{width:100%;border-radius:16px;margin:24px 0}p{line-height:1.45}h3{font-size:36px;margin:20px 0}article{padding:18px 0;border-top:1px solid #ffffff44;line-height:1.5}article b{font-size:21px}article small{float:right;color:#efa5d5}footer{background:#e297cc;font-size:20px}dialog{background:#141414;color:white;width:100%;height:100%;max-width:none;max-height:none;border:none;padding:2vh 4vw;text-align:center}dialog img,video{width:100%;height:83vh;object-fit:contain}dialog button{margin:0 5px}#caption{display:inline-block;margin:0 2vw}
+@media(max-width:850px){#grid{grid-template-columns:repeat(2,1fr)}nav div{gap:14px}#about{display:block}#about img{max-width:380px}}
+@media(max-width:650px){nav div{display:none}nav{height:70px}header{height:700px}.intro{position:absolute;top:100px}h1{font-size:16vw;margin:14px 0}.intro p{margin:0;font-size:16px}#hero{width:100%;height:360px;top:auto;bottom:40px;transform:none;mask-image:linear-gradient(transparent,black 16%,black 78%,transparent)}.bottom{padding-bottom:16px}button{font-size:14px;padding:9px 13px}section{padding:35px 5%}#grid{grid-template-columns:1fr}article small{display:block;float:none}#caption{display:block;margin:6px}dialog img,video{height:74vh}}
+ 
+#runner,#runner:hover{display:block;width:min(400px,42vw);padding:0;border:0;border-radius:0;background:transparent;touch-action:manipulation;margin-top:12px}
+#runner canvas{display:block;width:100%}
+@media(max-width:650px){header{height:max(775px,calc(652px + 30vw))}#runner{width:min(88vw,400px)}}
+@media(max-width:460px){.bottom div{white-space:nowrap}.bottom button{width:38px;height:38px}.bottom span{margin-right:5px;font-size:12px}.bottom a{font-size:14px}}
+@media(min-width:651px){header{min-height:calc(395px + min(16vw,28vh))}}
+
+.bottom>div{flex:none;white-space:nowrap}
+
+@media(max-width:650px){header{height:calc(570px + 30vw)}#hero{bottom:63px;height:340px}}
+@media(max-width:460px){.bottom #counter{display:none}.bottom{gap:7px}}
+#grid{display:block}
+.collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 16px}
+.collection h3{grid-column:1/-1;margin:40px 0 0}
+.reels{gap:clamp(5px,1vw,16px)}
+.clip{position:relative;overflow:hidden;border-radius:clamp(8px,1.3vw,20px);background:black;aspect-ratio:9/16}
+.clip video{display:block;width:100%;height:100%;cursor:zoom-in}
+.clip button{position:absolute;bottom:6px;right:6px;background:#111b;color:white;border:1px solid #fff6;padding:7px;width:clamp(32px,4vw,46px);aspect-ratio:1;display:grid;place-items:center}
+.clip svg{width:100%;height:auto}
+.clip button[aria-pressed=true]{color:black;background:white}
+@media(max-width:850px){.collection:not(.reels){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.collection:not(.reels){grid-template-columns:1fr}}
+
+h1{width:max-content}
+h1 span,#contact h2 span{display:inline-block;pointer-events:none;transition:transform .14s ease-out;transform-origin:center}
+.bottom{justify-content:flex-end;padding-bottom:24px}
+#contact #runner{width:100%;height:92px;flex:0 0 100%;min-width:0;margin-top:24px}
+#runner canvas{height:92px}
+
+@media(min-width:651px){header{min-height:calc(370px + min(16vw,28vh))}}
+@media(max-width:650px){header{height:calc(563px + 30vw)}#hero{bottom:35px}}
+@media(prefers-reduced-motion:reduce){h1 span,#contact h2 span{transition:none}}
+#hero>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}'
+#contact{align-items:flex-start;column-gap:4vw;row-gap:16px}
+#contact h2{position:relative;flex-basis:100%;font-size:clamp(50px,11vw,148px);margin-bottom:12px}
+#contact a{font-size:min(6.3vw,54px);letter-spacing:-.045em;line-height:1.28;overflow-wrap:anywhere;text-underline-offset:.14em}
+@media(max-width:1180px){#contact{flex-direction:column;align-items:flex-start}#contact #runner{flex:0 0 auto}}
+
+.edition{grid-column:1/-1;background:#e6e2db;border-radius:20px;text-align:center;padding:32px 0;overflow:hidden}
+.issueTitle h3{margin:8px 0 0;font-size:clamp(28px,4vw,70px)}
+.desk{padding:5% 0;perspective:2400px}
+.book{width:min(92%,105vh,1100px);aspect-ratio:2160/1368;margin:auto;position:relative;transition:transform .65s;transform-style:preserve-3d}
+.leaf{position:absolute;inset:0 0 0 50%;transform-origin:left;transform-style:preserve-3d;transition:transform .65s ease;box-shadow:0 2px #eee,0 4px #aaa,0 6px #fff,4px 12px 14px #28190540,10px 24px 32px #28190530}
+.paper{position:absolute;inset:0;border:0;padding:0;border-radius:0;backface-visibility:hidden;cursor:zoom-in}
+.paper:nth-child(2){transform:rotateY(180deg)}
+.paper img{width:100%;height:100%;display:block}
+.paper:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0005,transparent 4%,#fff2 8%,transparent 15%)}
+.paper:nth-child(2):after{transform:scaleX(-1)}
+.sticker{position:absolute;left:88%;bottom:10%;width:32%;max-width:175px;aspect-ratio:1;border:0;border-radius:50%;background:#e8ff68;box-shadow:2px 6px 12px #0003;font:bold clamp(11px,min(1.7vw,2vh),21px)/1.07 Arial;padding:2%;transform:translateZ(3px) rotate(9deg);transition:transform .25s;z-index:5}
+.sticker:hover{transform:translateZ(3px) rotate(-5deg) scale(1.04)}
+.pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;font:14px monospace}
+.pager button,.dismiss{width:46px;height:46px;font-size:24px;padding:0}
+.pager button:disabled{opacity:.3;cursor:default}
+.reader[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.reader img{height:calc(100dvh - 200px);width:100%;object-fit:contain}
+.reader p{max-width:580px;margin:12px auto 0}
+.dismiss{position:absolute;right:10px;top:10px;background:#151515}
+@media(max-width:650px){.desk{padding:9% 0}.sticker{left:85%;width:37%;font-size:clamp(9px,2.4vw,14px)}}
+@media(prefers-reduced-motion:reduce){.book,.leaf{transition:none}}
+.gamecard iframe{width:100%;aspect-ratio:1/1.82;display:block;border:none;border-radius:18px}
+.gamecard>div{display:flex;justify-content:space-between;margin-top:12px}
+@media(min-width:520px) and (max-width:650px){#games.collection{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:740px) and (max-width:850px){#games.collection{grid-template-columns:repeat(3,minmax(0,1fr))}.gamecard>div{font-size:14px}}
+:is(#cartoon,#models).collection{margin-top:48px;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:white}
+:is(#cartoon,#models) h3{grid-column:auto;margin:0;background:#e297cc;display:flex;align-items:center;padding:10%;font-size:3.3vw;line-height:.96;aspect-ratio:1;min-width:0}
+:is(#cartoon,#models) figure div{border-radius:0}
+:is(#cartoon,#models) figure img{aspect-ratio:1}
+:is(#cartoon,#models) figcaption{display:none}
+:is(#cartoon,#models) figure:focus-visible{outline:3px solid #171516;outline-offset:-3px;z-index:1}
+@media(max-width:1050px){:is(#cartoon,#models).collection{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#cartoon,#models) h3{font-size:5vw}}
+@media(max-width:650px){:is(#cartoon,#models).collection{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#cartoon,#models) h3{font-size:6.7vw}}
+#models.collection{grid-template-columns:repeat(4,minmax(0,1fr))}#models h3{font-size:4.8vw;letter-spacing:-.06em}
+
+#painting{display:flex;flex-wrap:wrap;gap:0;margin:44px 0 0}
+#painting h3{width:100%;margin:0 0 22px;font-size:clamp(26px,5vw,62px)}
+#painting figure{flex:var(--ratio) 0 25%;min-width:0}
+#painting figure div{border-radius:0;aspect-ratio:var(--ratio)}
+#painting figure img{height:100%;aspect-ratio:auto;object-fit:contain;transform:none}
+#painting figcaption{display:none}
+#painting figure:hover img{filter:brightness(1.06)}
+@media(max-width:850px){#painting figure{flex-basis:50%}}
+@media(max-width:650px){#painting figure{flex-basis:50%}.intro p{font-size:min(3.55vw,16px)}#caption{font-size:14px}}
+#tryon{grid-column:1/-1;display:grid;grid-template-columns:45% 55%;align-items:center;background:white;border-radius:20px;overflow:hidden;padding:3% 4%;container-type:inline-size}
+.mirror{position:relative;width:min(100%,42.75vh);aspect-ratio:9/16;justify-self:center;overflow:hidden;border-radius:14px}
+.mirror img{position:absolute;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .32s ease}
+.mirror .wear{opacity:1}
+.wardrobe{padding-left:4%}
+#tryon h3{margin:4% 0 9%;font-size:7.1cqw;line-height:.96;letter-spacing:-.07em;transform:translateX(110%);transition:transform .85s cubic-bezier(.16,1,.3,1)}
+#tryon.arrived h3{transform:none}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw}
+.looks button{padding:4%;background:white;color:#171516;border:2px solid #eee;border-radius:14px;font-size:clamp(12px,1.45cqw,20px)}
+.looks img{width:100%;aspect-ratio:1;object-fit:contain;display:block;margin-bottom:8%}
+.looks button:hover{border-color:#e297cc}
+.looks button[aria-pressed=true]{border-color:#171516;box-shadow:0 4px #e297cc}
+@container(max-width:620px){
+ .wardrobe{display:contents}
+ .wardrobe small{grid-column:1/-1;margin:4%}
+ #tryon h3{grid-column:1/-1;grid-row:2;margin:0 4% 6%;font-size:10cqw}
+ .wardrobe p{display:none}
+ .mirror{grid-column:1/-1;grid-row:3;width:min(80cqw,34svh)}
+ .looks{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(5,minmax(0,1fr));margin:3cqw 0}
+ .looks button{padding:2% 0 6%;border-radius:8px;font-size:min(3cqw,15px)}
+ .looks img{margin:0}
+}
+@media(prefers-reduced-motion:reduce){#tryon h3,.mirror img{transition:none;transform:none}}
+</style>'
+<header><div id="hero" aria-hidden="true"><img id="artwork" src="assets/3.webp" alt=""><canvas id="eyes" width="1400" height="1400" hidden></canvas></div><nav><span class="brand"><a class="logo" href="#">MV<b>✳</b></a><span class="languages" role="group" aria-label="Язык"><a lang="ru" aria-current="page" href="index.html?lang=ru">RU</a><a lang="en" href="en.html">EN</a></span></span><div><a href="#works">Работы</a><a href="#about">Обо мне</a><a href="#experience">Опыт</a></div><a class="cta" href="#contact">Связаться ↗</a></nav>
+<div class="intro"><small>✳ &nbsp; AI & 3D Artist</small><h1>Мария<br>Василькова</h1><p>AI-арт &nbsp; / &nbsp; 3D-графика &nbsp; / &nbsp; Традиционная живопись</p></div>
+<div class="bottom"><div><span id="counter">01 / 03</span><button aria-label="Назад" onclick="slide(-1)">←</button> <button aria-label="Вперёд" onclick="slide(1)">→</button></div></div></header>
+<section id="works"><div class="row"><h2>Работы</h2><div id="filters"></div></div><div id="grid"></div></section>
+<section id="about"><div><h2>Обо мне</h2><img src="assets/2.webp" alt="Мария Василькова"><p>Я создаю AI-контент — иллюстрации и видео с помощью нейросетей.</p><p>С 2020 года работаю в 3D. Моделирую персонажей и одежду, создаю текстуры для мультфильмов и рекламных проектов. Занимаюсь 2D-иллюстрацией и рисую от руки.</p><p>Ещё немного увлекаюсь вайб-кодингом. Так на этом сайте появились глаза, которые следят за курсором, и игра с котиком.</p><h3>Образование</h3>2015–2019<p>Могилёвский государственный колледж искусств. Дизайнер, учитель рисования.</p></div>
+<div><h3>Навыки</h3>
+<article><b>AI · Изображения</b><br>Stable Diffusion, Midjourney, Leonardo AI, ChatGPT Images</article>
+<article><b>AI · Видео</b><br>Kling AI, Runway, Luma Dream Machine, Veo</article>
+<article><b>3D</b><br>3ds Max, Maya, ZBrush, Blender, Marvelous Designer, CLO, Substance Painter и Designer, Corona, Lumion</article>
+<article><b>2D</b><br>Photoshop, PaintTool SAI, CorelDRAW, традиционный рисунок</article>
+<div id="experience"><h3>Опыт работы</h3>
+<article><small>2025 — 2027</small><b>Taiga Creative Studios</b><br>Создание 3D-моделей террейна и техники для 3D-печати.</article>
+<article><small>С 2024</small><b>Terra Anima</b><br>Текстуры для ассетов, окружения и персонажей. Ведение библиотеки ассетов, контроль качества и распределение задач.</article>
+<article><small>02.2023 — 04.2024</small><b>Helix Metaverse</b><br>Моделирование и текстурирование реалистичной одежды.</article>
+<article><small>11.2021 — 05.2024</small><b>Aist Media</b><br>Персонажи и животные для мультфильма «Большое путешествие Люськи и Фрикадельки».</article>
+<article><small>05.2021 — 05.2022</small><b>CyberFox</b><br>Одежда для AR, риггинг и настройка моделей под трекинг.</article>
+<article><small>05.2020 — 11.2022</small><b>Yusupov Animation Studio</b><br>Моделирование и текстурирование персонажей мультсериала «Улётная команда».</article>
+<article><small>05.2020 — 07.2024</small><b>Фриланс</b><br>Kemnits Studio, Stoloto, Raiffeisen Bank, Пушкинский музей, «Министерство всего хорошего».</article>
+</div></div></section>
+<footer id="contact"><h2>Связаться</h2><a href="mailto:mashka.mary76@gmail.com">mashka.mary76@gmail.com ↗</a><a href="https://t.me/grecha666">Telegram ↗</a></footer>
+<dialog id="viewer"><div id="media"></div><button onclick="show(current-1)">←</button><span id="caption"></span><button onclick="show(current+1)">→</button><button aria-label="Закрыть" onclick="viewer.close()">×</button></dialog>
+<script src="pink.js"></script><script src="app.js"></script></html>
+
+
+
+
+
+
+
+
+
+
+
+
